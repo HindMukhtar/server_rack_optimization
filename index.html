@@ -1,0 +1,66 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Racklab | AI server configurator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#192338;font:15px/1.5 Arial,sans-serif}main,nav{width:min(1110px,93%);margin:auto}header{background:white;border-bottom:1px solid #dde1e8}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:70px}b{font-size:21px;letter-spacing:-1px}i{color:#584ce1;font-style:normal}button,select,input{border:1px solid #d6dae4;border-radius:8px;padding:11px;background:white;font:inherit;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#8073ff}button:last-child{background:#5446db;color:white;border-color:transparent}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-2px;margin:32px 0 0}p{color:#606a7e;margin:4px 0 22px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}section,aside{background:white;border:1px solid #dde1ea;border-radius:16px;padding:24px;margin-bottom:18px;min-width:0}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 18px}h2 i{font:14px monospace;margin-right:10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:13px;color:#525d70;font-weight:bold;min-width:0}input,select{display:block;margin-top:6px;width:100%;font-weight:400;font-size:15px;color:#18223a}.wide{grid-column:1/-1}aside{position:sticky;top:14px;background:#151932;color:white;border:0;overflow:hidden}small{font:12px monospace;letter-spacing:1px;color:#babee0}strong{font-size:38px;letter-spacing:-1.6px}#hero{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 85%,#373274,transparent 60%)}#rack{width:41%;max-width:180px}#status{color:#70ebc5;font-size:14px}#bar{height:14px;background:#383e59;border-radius:5px;display:flex;overflow:hidden;margin:16px 0}aside .row{padding:10px 0;border-bottom:1px solid #333852;color:#c3cae1;font-size:14px}em{font-style:normal;color:white;font-weight:bold}aside p{color:#c3cae1;font-size:13px;margin:16px 0}summary{font-weight:bold}details p{font-size:14px;margin:12px 0 0}a{color:#5545cf}#hint{font-size:13px}#money{color:#80ebce;font-size:25px}#results{margin-top:14px}button{font-size:14px}input:invalid{border-color:red}input:read-only{background:#f2f3f8} @media(max-width:780px){.grid{display:flex;flex-direction:column;gap:0}.grid>*{width:100%}aside{position:static}section,aside{padding:17px}button{padding:9px}.fields{gap:12px}nav b{font-size:18px}}
+</style>
+<header><nav><b><i>▤</i> Racklab</b><div><button id=reset>Reset</button> <button id=save>↓ Export build</button></div></nav></header>
+<main><h1>AI rack configurator</h1><p>Size your local AI server and compare hardware costs in CAD.</p>
+<div class=grid><div>
+<section><h2><i>01</i>Model & workload</h2><div class=fields>
+<label class=wide>Model<select id=model></select></label>
+<label>Parameters (B)<input id=params type=number min=.001 step=any value=14></label>
+<label>Weight precision<select id=bits><option value=4>4-bit</option><option value=8>8-bit</option><option value=16>16-bit</option><option value=32>32-bit</option></select></label>
+<label>Runtime overhead (%)<input id=extra type=number min=0 value=20></label>
+<label>KV cache & buffers (GB)<input id=cache type=number min=0 step=any value=4></label>
+<div id=hint class=wide></div></div></section>
+<section><h2><i>02</i>Server hardware</h2><div class=fields id=hardware></div></section>
+<section><h2><i>03</i>Budget & power</h2><p>Replace the example prices and whole-system power readings with your own.</p><div class=fields id=budget></div></section>
+<section><details><summary>How the estimates work</summary><p>Inference weights use billions of total parameters × bits ÷ 8 in decimal GB. Add percentage overhead and your total cache allowance across sessions. Increase that allowance for longer contexts or more users. Check actual memory with your runtime. Fine-tuning needs separate sizing.</p><p>Multiple GPUs assume ideal model sharding. Verify runtime support, per-card allocation, PCIe lanes, chassis clearance, power and cooling. Host RAM guidance follows rough capacity tiers. Monthly energy assumes 30 days. Heat uses 3.412 BTU/h per watt.</p></details></section></div>
+<aside aria-live=polite><small>BUILD SUMMARY</small><div id=hero><div><strong id=need></strong> GB<br><small>EST. VRAM</small><div id=status></div></div><svg id=rack viewBox="0 0 180 170" aria-hidden=true></svg></div><div class=row><span>GPU memory</span><em id=cap></em></div><div id=bar></div><div id=results></div><p id=note></p><div class=row>Estimated total <em id=money></em></div></aside></div></main>
+<script>
+const catalog = {"custom": {"name": "Custom parameter size", "p": 14, "type": "Custom", "repo": ""}, "r1-7": {"name": "DeepSeek-R1-Distill-Qwen-7B", "p": 7, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"}, "r1-8": {"name": "DeepSeek-R1-Distill-Llama-8B", "p": 8, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"}, "r1-14": {"name": "DeepSeek-R1-Distill-Qwen-14B", "p": 14, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"}, "r1-32": {"name": "DeepSeek-R1-Distill-Qwen-32B", "p": 32, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"}, "r1-70": {"name": "DeepSeek-R1-Distill-Llama-70B", "p": 70, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"}, "r1": {"name": "DeepSeek-R1 (full)", "p": 671, "type": "MoE; 37B active", "repo": "deepseek-ai/DeepSeek-R1"}, "q3-4": {"name": "Qwen3-4B", "p": 4, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-4B"}, "q3-8": {"name": "Qwen3-8B", "p": 8, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-8B"}, "q3-14": {"name": "Qwen3-14B", "p": 14, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-14B"}, "q3-32": {"name": "Qwen3-32B", "p": 32, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-32B"}, "q3-30": {"name": "Qwen3-30B-A3B", "p": 30, "type": "MoE; 3B active", "repo": "Qwen/Qwen3-30B-A3B"}, "q3-235": {"name": "Qwen3-235B-A22B", "p": 235, "type": "MoE; 22B active", "repo": "Qwen/Qwen3-235B-A22B"}, "ll3-8": {"name": "Llama 3.1 8B Instruct", "p": 8, "type": "Dense chat", "repo": "meta-llama/Llama-3.1-8B-Instruct"}, "ll3-70": {"name": "Llama 3.1 70B Instruct", "p": 70, "type": "Dense chat", "repo": "meta-llama/Llama-3.1-70B-Instruct"}, "gem4": {"name": "Gemma 3 4B IT", "p": 4, "type": "Vision-language", "repo": "google/gemma-3-4b-it"}, "gem12": {"name": "Gemma 3 12B IT", "p": 12, "type": "Vision-language", "repo": "google/gemma-3-12b-it"}, "gem27": {"name": "Gemma 3 27B IT", "p": 27, "type": "Vision-language", "repo": "google/gemma-3-27b-it"}, "m7": {"name": "Mistral 7B Instruct v0.3", "p": 7, "type": "Dense chat", "repo": "mistralai/Mistral-7B-Instruct-v0.3"}, "mix": {"name": "Mixtral 8x7B Instruct", "p": 46.7, "type": "MoE; about 13B active", "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1"}, "phi": {"name": "Phi-4", "p": 14, "type": "Dense reasoning", "repo": "microsoft/phi-4"}, "bge": {"name": "BGE-M3", "p": 0.568, "type": "Embedding encoder", "repo": "BAAI/bge-m3"}, "qvl": {"name": "Qwen2.5-VL-7B Instruct", "p": 7, "type": "Vision-language", "repo": "Qwen/Qwen2.5-VL-7B-Instruct"}};
+const el=id=>document.getElementById(id), n=id=>+el(id).value, model=el('model')
+for(const [key,m] of Object.entries(catalog))model.add(new Option(m.name,key))
+function fields(group,items){
+for(const [id,label,value] of items){
+const control=Array.isArray(value)?'<select id="'+id+'">'+value.map(v=>'<option>'+v+'</option>').join('')+'</select>':'<input required type=number step=any min=0 id="'+id+'" value="'+value+'">'
+el(group).insertAdjacentHTML('beforeend','<label>'+label+control+'</label>')
+}}
+fields('hardware',[['gpu','VRAM per GPU (GB)',[24,12,16,32,48,80,96]],['count','GPU count',[1,2,3,4,8]],['ram','System RAM (GB)',[64,32,96,128,192,256,512]],['disk','NVMe storage (TB)',[2,1,4,8,16]],['cpu','CPU cores',[12,8,16,24,32,64]],['size','Chassis height (U)',[4,2,3,5,6,8]]])
+fields('budget',[['price','Price per GPU ($)',1200],['base','All other parts ($)',1800],['tax','Sales tax (%)',13],['rate','Electricity ($/kWh)',0.15],['idle','Idle (W)',85],['power','Under load (W)',450],['hours','Load hours per day',6]])
+el('hours').max=24
+el('params').required=true
+for(const id of ['extra','cache'])el(id).required=true
+const controls=[...document.querySelectorAll('select,input')]
+function sync(){
+const m=catalog[model.value]
+el('params').readOnly=!!m.repo
+if(m.repo)el('params').value=m.p
+el('hint').innerHTML=m.type+(m.repo?' · <a target="_blank" rel="noopener" href="https://huggingface.co/'+m.repo+'">Model card ↗</a>':' · Enter your own parameter count')
+}
+function update(){
+sync()
+const bad=controls.some(c=>!c.validity.valid)
+el('save').disabled=bad
+el('hero').parentNode.style.opacity=bad?.65:1
+if(bad){el('status').textContent='Check highlighted inputs';for(const id of ['results','cap','money','need','bar','note'])el(id).innerHTML='';return}
+const w=n('params')*n('bits')/8,o=w*n('extra')/100,c=n('cache'),total=w+o+c,g=n('count'),capacity=g*n('gpu'),free=capacity-total,h=n('hours'),energy=(n('idle')*(24-h)+n('power')*h)*.03
+const fmt=x=>x.toLocaleString('en-CA',{maximumFractionDigits:2}),usd=x=>'$'+fmt(x)
+el('need').textContent=fmt(total)
+el('cap').textContent=g+' × '+n('gpu')+' GB = '+capacity+' GB'
+el('status').textContent=fmt(Math.abs(free))+' GB '+(free<0?'short':'remaining')
+el('status').style.color=free<0?'#ffad92':'#70ebc5'
+const colors=['#9686ff','#63dfce','#ffbf72']
+el('bar').innerHTML=[w,o,c].map((x,i)=>'<div style="width:'+100*x/Math.max(total,capacity)+'%;background:'+colors[i]+'"></div>').join('')
+const target=total<=24?64:total<=48?128:total<=96?192:256
+el('results').innerHTML=[['Weights',fmt(w)+' GB'],['Runtime overhead',fmt(o)+' GB'],['Cache & buffers',fmt(c)+' GB'],['Host RAM target',target+'+ GB'],['Monthly energy',fmt(energy)+' kWh'],['Monthly electricity',usd(energy*n('rate'))],['Heat under load',fmt(n('power')*3.412)+' BTU/h']].map(([label,v],i)=>'<div class=row><span>'+(i<3?'<span style="color:'+colors[i]+'">● </span>':'')+label+'</span><em>'+v+'</em></div>').join('')
+el('note').textContent=(free<0?'Try lower precision or at least '+Math.ceil(total/g)+' GB per GPU. ':free<capacity*.1?'Tight fit. Check peak usage. ':'Estimated inference memory fits. ')+(g>1?'Assumes ideal sharding. ':'')+(n('ram')<target?'Below suggested host RAM. ':'')+'Update prices and watts when changing parts.'
+el('money').textContent=usd((n('price')*g+n('base'))*(1+n('tax')/100))
+el('rack').innerHTML='<path fill="#717594" d="M16 38L62 12H166L120 38Z"/><path fill="#252b48" stroke="#777ca1" d="M120 38L166 12V126L120 152Z"/><rect x="16" y="38" width="104" height="114" fill="#090e21" stroke="#a3abce"/>'+Array.from({length:8},(_,j)=>'<g transform="translate(21 '+(43+j*13)+')"><rect width="94" height="11" rx="2" fill="'+(j<g?'#5147b1':'#303651')+'"/><path stroke="#11172e" stroke-width="5" stroke-dasharray="2 2" d="M7 5H72"/><circle cx="85" cy="5" r="2" fill="'+(j<g?'#63dfce':'#727893')+'"/></g>').join('')
+}
+document.oninput=document.onchange=update
+el('reset').onclick=()=>{controls.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);model.value='q3-14';update()}
+el('save').onclick=()=>{
+const data=controls.map(c=>c.parentNode.firstChild.textContent+' = '+(c.tagName==='SELECT'?c.selectedOptions[0].text:c.value)).join('\n')
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data+'\n\n'+document.querySelector('aside').innerText],{type:'text/plain'}));a.download='rack-build.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('reset').click()
+</script></html>
