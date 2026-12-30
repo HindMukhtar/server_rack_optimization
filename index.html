@@ -4,23 +4,31 @@
 .part{display:grid;grid-template-columns:1fr 120px;gap:10px;border-top:1px solid #dde1ea;padding:15px 0;align-items:center}.part input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0;accent-color:#5446db}.part label:first-child{font-size:15px;color:#192338}.part small,#local{font:13px Arial;color:#646880}.part.done{background:#effbf6}#pick{background:#efedff;padding:14px;border-radius:9px;color:#40389d}#progress{color:#70ebc5;margin:14px 0}#bill input{min-width:0}.part a{overflow-wrap:anywhere}textarea{width:100%;font:14px Arial;padding:9px;border:1px solid #d6dae4;border-radius:8px;resize:vertical;margin-top:5px}.sources{display:flex;gap:7px;flex-wrap:wrap}.sources a{font-size:13px;padding:5px 9px;background:#efedff;border-radius:6px;text-decoration:none}.sources a:hover{text-decoration:underline}.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.offer{background:#f5f6fb;border-radius:9px;padding:10px;min-width:0}.offer output{display:block;margin:10px 0;font-size:13px;color:#4336a2}.offer button{width:100%;padding:8px}.offer button:disabled{background:#dddfea;color:#555970;cursor:default}.offer label{display:block;margin-bottom:8px}.part{grid-template-columns:minmax(0,1fr) 110px}.part summary{color:#5243bb;font-size:14px}.part details p{margin-bottom:10px}.offer a{font-size:13px}@media(max-width:530px){.quotes{grid-template-columns:1fr}}#expand p{margin:16px 0}#compare table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}#compare th,#compare td{padding:12px 3px;border-bottom:1px solid #dddfea}.focus{background:#eeebff}#forecast{background:#171b36;color:white;border-radius:12px;padding:20px}#forecast .row{padding:7px}#forecast b{font-size:17px;letter-spacing:0}#forecast .row:nth-child(4){color:#70ebc5;border-top:1px solid #48496b}#costInputs{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}@media(max-width:520px){#compare table{font-size:11px}#expand{padding:10px}#forecast{padding:8px}#forecast b{font-size:14px}}body{background:#f1f4f7;font:15px/1.55 system-ui;color:#19233b}main,nav,.steps div{width:min(1250px,94%);margin:auto}.steps{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid #dce1e9}.steps div{display:flex;overflow:auto;gap:24px}.steps a{white-space:nowrap;text-decoration:none;color:#44526d;font-size:14px;font-weight:600;padding:14px 0;border-bottom:3px solid transparent}.steps a:hover,.steps a.active{color:#584ce1;border-color:#584ce1}section,.part{scroll-margin-top:70px}h1{line-height:1.12;margin:32px 0 12px}h2{font-size:23px;letter-spacing:-.8px}h3{margin:23px 0 5px;font-size:16px}section{padding:clamp(14px,2vw,28px)}.grid{grid-template-columns:minmax(0,1fr) 350px}.grid>div{min-width:0}aside{top:64px;max-height:calc(100vh - 76px);overflow:auto;padding:19px}#rack{width:50%;max-height:210px}#rack g{cursor:pointer}#rack g:is(:hover,:focus) rect{stroke:white;stroke-width:2}#hero strong{font-size:31px}#hero{margin:6px 0}#meter{width:100%;accent-color:#68e7cb}aside details{margin:15px 0;font-size:14px}aside .row{padding:6px 0}#progress{margin:10px 0;font-size:14px}.lesson,#use,#pathway{padding:15px 17px;border-radius:10px;background:#f0efff;color:#383484;margin:15px 0}.lesson{background:#e6f6f4;color:#165850}.chips,.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chips div{background:white;border-radius:7px;padding:8px 14px;font-size:13px}.chips b{font-size:15px}.tabs button{font-size:13px;color:#423d99;background:white;border:1px solid #cdcbef;padding:7px 11px}.tabs button:hover{background:#edebff}section details{margin-top:14px}section p{margin:8px 0 15px}.part,.sheethead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 104px 77px;gap:7px;align-items:center;padding:8px 6px;font-size:13px}.sheethead{background:#edf1f7;margin-top:16px;color:#435572;font-weight:600}.part label:first-child{font-size:13px;display:flex;align-items:center;line-height:1.35}.part input[type=checkbox]{flex:none}.part>label input:not([type=checkbox]){padding:8px;margin:0;font-size:13px}.part>label:nth-of-type(2){grid-area:1/3}.part>label:nth-of-type(3){grid-area:1/2}.part>label:nth-of-type(2),.part>label:nth-of-type(3){font-size:0}.part .info{grid-column:1/-1;margin:0}.part .info>summary{font-size:13px}.part{position:relative;row-gap:0}.part .info>summary{position:absolute;right:6px;top:12px}.info[open]{padding:15px 5px}.info .sources{margin:14px 0}.info label{display:block;margin-top:12px}.part:focus-within{outline:2px solid #b5b3f6}.part.done{background:#def7ef}.part .info p{color:#36435e}.part:has(.info[open]){border:1px solid #b2bce5;border-radius:9px}.foot{padding-top:14px;font-weight:bold}.foot span:last-child{color:#117a68}#expand{margin-bottom:80px}#expand .fields:not(#costInputs){grid-template-columns:repeat(4,1fr)}
 @media(max-width:980px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}aside{order:-1;position:static;max-height:none}#hero{justify-content:space-around}#rack{max-height:170px}#expand .fields:not(#costInputs){grid-template-columns:1fr 1fr}}
 @media(max-width:610px){.sheethead,.part{grid-template-columns:minmax(0,1fr) 82px 69px}.sheethead span:nth-child(2){display:none}.part>label:nth-of-type(2){grid-area:1/2}.part>label:nth-of-type(3){grid-area:2/1/3/4;margin-top:5px}.part .info>summary{font-size:12px}.part label:first-child{font-size:12px}.fields{gap:10px}.steps div{gap:16px}.foot{display:block}}
-#mobileRack aside{margin-top:14px}#mobileRack aside>a{display:none}#rack{max-height:245px;width:55%}#mobileNeed{font-weight:600;color:#127469}.info>summary{min-height:25px}.part .info[open]{padding-top:25px}</style>
+#mobileRack aside{margin-top:14px}#mobileRack aside>a{display:none}#rack{max-height:245px;width:55%}#mobileNeed{font-weight:600;color:#127469}.info>summary{min-height:25px}.part .info[open]{padding-top:25px}#work button[aria-pressed=true]{background:#5446db;color:white}#training{margin:15px 0}#training[hidden],label[hidden]{display:none!important}</style>
 <header><nav><b><i>▤</i> Racklab</b><div><button id=reset>Reset</button> <button id=save>↓ Export build</button></div></nav></header>
 <div class=steps><div><a href="#start">01 Model</a><a href="#parts">02 Hardware</a><a href="#cost">03 Power</a><a href="#bom">04 Parts list</a><a href="#expand">05 Expansion</a></div></div>
 <main><h1>Build your AI server</h1><p>Start with a task. Size the hardware, compare quotes and see how your rack can grow.</p><div class=grid><div>
-<section id=start><h2><i>01</i>What do you want to run?</h2><p>Choose a task to load a starting model, or explore the full list. These examples size local inference, the process of running an already trained model.</p>
+<section id=start><h2><i>01</i>What do you want to run?</h2><p>Choose a task to load a starting model, or explore the full list. Run a trained model with inference, or choose fine-tuning to teach it a task using examples.</p>
+<div class=tabs id=work><button id=run>Inference</button><button id=train>Fine-tuning</button></div><input type=hidden id=workload value=inference>
+<div id=training hidden><h3>Teach the model by example</h3><p>Imagine turning network logs into structured incident reports. Start with a prompt. If the format is still inconsistent, train on reviewed log and report pairs, then test on unseen incidents. For changing facts, retrieve current documents at runtime.</p>
+<label>Fine-tuning method<select id=method><option>QLoRA</option><option>LoRA</option><option>Full fine-tuning</option></select></label>
+<div class=lesson id=methodHelp></div>
+<p>Training saves intermediate values called activations for the backward pass. Longer sequences and larger microbatches increase this cost. Gradient checkpointing trades extra computation for lower memory. Adjust the allowance after profiling a training step.</p>
+<div class=fields><label id=adapterLabel>Adapter size (% of base)<input id=adapter type=number min=0.001 max=100 step=any required value=0.5></label><label>Activations & buffers (GB / GPU)<input id=act type=number min=0 step=any required value=6></label></div>
+<details><summary>How to read the training estimate</summary><p>Assume mixed-precision AdamW with 2 bytes for each trainable weight, 2 for its gradient, 4 for a master copy and 8 for optimizer moments. Frozen weights use the method’s base precision. Runtime overhead is a percentage of base weights. Adapter size and activations are example budgets. Check actual trainable counts, peak memory and framework support before buying.</p></details>
+<h3>Choose a base model</h3></div>
 <div class=tabs><button data-model="ll3-8">Chat & writing</button><button data-model="q3-14">Coding</button><button data-model="r1-32">Reasoning</button><button data-model="qvl">Image analysis</button><button data-model="bge">Document search</button></div><div class=fields>
 <label class=wide>Model<select id=model></select></label>
 <div class=wide><div id=use></div><h3>How much room does the model need?</h3><p>Parameters are numbers learned during training. An 8B model has roughly eight billion of them. More parameters can capture richer patterns, but training quality and your task also matter. Precision controls how many bits store each weight. Fewer bits save memory and may reduce accuracy.</p></div><label>Parameters (B)<input id=params type=number min=.001 step=any value=14></label>
 <label>Weight precision<select id=bits><option value=4>4-bit</option><option value=8>8-bit</option><option value=16>16-bit</option><option value=32>32-bit</option></select></label>
-<div class=wide><div id=math class=lesson></div><h3>Leave space for the conversation</h3><p>The KV cache holds intermediate information about earlier tokens so the model can reuse it. Long documents or simultaneous chats need more space. Set a total allowance for your sessions and leave overhead for the runtime and quantization metadata.</p></div><label>Runtime overhead (%)<input id=extra type=number min=0 value=20></label>
+<div class=wide><div id=math class=lesson></div><div id=conversation><h3>Leave space for the conversation</h3><p>The KV cache holds intermediate information about earlier tokens so the model can reuse it. Long documents or simultaneous chats need more space. Set a total allowance for your sessions and leave overhead for the runtime and quantization metadata.</p></div><div id=trainMath></div></div><label>Runtime overhead (%)<input id=extra type=number min=0 value=20></label>
 <label>KV cache & buffers (GB)<input id=cache type=number min=0 step=any value=4></label>
 <div id=mobileNeed class=wide></div><div id=hint class=wide></div></div></section>
 <section id=parts><h2><i>02</i>Choose the hardware</h2><p>Start with the GPU. Automatic mode looks for the cheapest preset that fits the estimated memory. Try a used card or change the number of GPUs, then check the model and price again.</p><div class=fields><label>GPU condition<select id=condition><option>New</option><option>Used</option></select></label><label>GPU selection<select id=card><option value="auto">Automatic</option></select></label><div class=wide id=pick></div></div><p></p><div class=fields id=hardware></div><div id=scale class=lesson></div><h3>Before you order</h3><p>Start with the board and CPU together. Then verify that the rest of the system can fit, power and cool the GPUs.</p><div id=guides></div></section>
 <section id=cost><h2><i>03</i>What will it cost to run?</h2><p>A server can spend more time waiting than generating. Include idle hours. Use readings at the wall for the entire machine, including fans. A higher-rated PSU does not necessarily draw more electricity.</p><p>Edit component prices in the bill below. Enter whole-system power for your build.</p><div class=fields id=budget></div><div class=lesson id=powerStory></div><div id=energySummary></div></section>
-<section id=bom><h2><i>04</i>Bill of materials</h2><p>Search retailers, then enter quotes manually in CAD before tax, including shipping. The preferred product sets the build total. Starting prices are examples. Confirm socket, PCIe slots, PSU capacity, rack depth and cooling before ordering.</p><div class=row><button id=csv>↓ BOM CSV</button><span id=local></span></div><div id=mobileRack></div><div class=sheethead><span>Purchased / part</span><span>Product / seller</span><span>CAD each</span><span>Quotes</span></div><div id=bill></div><div class="row foot" id=totals></div></section><section><details><summary>How the estimates work</summary><p>Inference weights use billions of total parameters × bits ÷ 8 in decimal GB. Add percentage overhead and your total cache allowance across sessions. Increase that allowance for longer contexts or more users. Check actual memory with your runtime. Fine-tuning needs separate sizing.</p><p>Multiple GPUs assume ideal model sharding. Verify runtime support, per-card allocation, PCIe lanes, chassis clearance, power and cooling. Host RAM guidance follows rough capacity tiers. Monthly energy assumes 30 days. Heat uses 3.412 BTU/h per watt.</p></details></section></div>
+<section id=bom><h2><i>04</i>Bill of materials</h2><p>Search retailers, then enter quotes manually in CAD before tax, including shipping. The preferred product sets the build total. Starting prices are examples. Confirm socket, PCIe slots, PSU capacity, rack depth and cooling before ordering.</p><div class=row><button id=csv>↓ BOM CSV</button><span id=local></span></div><div id=mobileRack></div><div class=sheethead><span>Purchased / part</span><span>Product / seller</span><span>CAD each</span><span>Quotes</span></div><div id=bill></div><div class="row foot" id=totals></div></section><section><details><summary>How the estimates work</summary><p>Inference weights use billions of total parameters × bits ÷ 8 in decimal GB. Add percentage overhead and your total cache allowance across sessions. Increase that allowance for longer contexts or more users. Check actual memory with your runtime. See the fine-tuning panel for training assumptions.</p><p>Multi-GPU inference assumes ideal model sharding. Verify runtime support, per-card allocation, PCIe lanes, chassis clearance, power and cooling. Host RAM guidance follows rough capacity tiers. Monthly energy assumes 30 days. Heat uses 3.412 BTU/h per watt.</p></details></section></div>
 <aside aria-live=polite><small>YOUR RACK · PURCHASE TRACKER</small><div id=hero><div><strong id=need></strong> GB<br><small>EST. VRAM</small><div id=status></div></div><svg id=rack viewBox="0 0 180 170" role="group" aria-label="Purchased parts. Choose a slot to inspect a component."></svg></div><div class=row><span>GPU memory</span><em id=cap></em></div><div id=bar></div><details><summary>Memory & power breakdown</summary><div id=results></div></details><p id=note></p><div class=row>Estimated total <em id=money></em></div><div id=progress></div><progress id=meter max=1></progress><p>Green means purchased. Select a slot to inspect a part. This is a checklist, not a physical layout.</p><a style="color:white" href="#bom">View shopping checklist ↓</a></aside></div><section id="expand">
-<h2><i>05</i>Parallelization & expansion</h2><p>Imagine two 24 GB GPUs. If a model needs 36 GB, splitting the work may let it run. If it needs only 12 GB and two people want to use it, running separate copies may be more useful.</p><div class=tabs><button data-mode="0">Split each layer</button><button data-mode="1">Split the layers</button><button data-mode="2">Serve more users</button></div>
+<h2><i>05</i>Parallelization & expansion</h2><p id=serve></p><p>Imagine two 24 GB GPUs. If a model needs 36 GB, splitting the work may let it run. If it needs only 12 GB and two people want to use it, running separate copies may be more useful.</p><div class=tabs><button data-mode="0">Split each layer</button><button data-mode="1">Split the layers</button><button data-mode="2">Serve more users</button></div>
 <p id="baseline"></p>
 <div class="fields">
 <label>Future GPU count<select id="future"></select></label>
@@ -76,10 +84,10 @@ const lessons=[
 ['PDU','Distributes wall power to rack equipment. Check voltage, plugs, circuit capacity and cord ratings. A basic power strip does not provide battery backup.']]
 function lesson(i){return lessons[i<n('count')?0:i-n('count')+1]}
 function story(){
- const k=model.value,b=n('params'),w=b*n('bits')/8
+ const k=model.value,b=n('params'),w=b*precision()/8
  const task=k==='custom'?'Use total parameter count from the model card. Check whether the runtime supports your precision.':k==='bge'?'For document search. It turns text into vectors for retrieval. Pair it with a generative model to write answers. The chat cache estimate may overstate encoder needs.':k.startsWith('gem')||k==='qvl'?'For image and text tasks. Try reading a screenshot or extracting a table. Image resolution and the vision encoder add memory costs beyond this estimate.':k.startsWith('r1')||k==='phi'?'Try multi-step math, debugging and technical reasoning. Longer answers take more generation time and use more cache.':k.startsWith('q3')?'A versatile starting point for multilingual chat, coding and reasoning. Test it on a real function from your project before paying for a larger model.':'Try instruction following, summaries and question answering. Compare a small model with a larger one on the same prompt for quality and response time.'
  el('mobileNeed').textContent='Including runtime and cache: '+el('need').textContent+' GB estimated VRAM. Next, choose a GPU that can hold it.';el('use').textContent=task+(['q3-30','q3-235','mix','r1'].includes(k)?' This mixture-of-experts model activates only some experts per token. Plan storage for all experts.':'')
- el('math').textContent=b+' billion × '+n('bits')+' bits ÷ 8 = '+Number(w.toFixed(3))+' GB of weights. '+(n('bits')<16?'At 16 bits the same weights would take '+(b*2).toFixed(1)+' GB.':'At 4 bits the raw weights would take '+(b/2).toFixed(2)+' GB.')+' Actual files also contain metadata.'
+ el('math').textContent=b+' billion × '+precision()+' bits ÷ 8 = '+Number(w.toFixed(3))+' GB of weights. '+(precision()<16?'At 16 bits the same weights would take '+(b*2).toFixed(1)+' GB.':'At 4 bits the raw weights would take '+(b/2).toFixed(2)+' GB.')+' Actual files also contain metadata.'
  el('choice').textContent='Estimated VRAM demand: '+el('need').textContent+' GB. '+selected[0]+' · '+n('count')+' × '+n('gpu')+' GB. '+(n('count')>1?'Your build estimate splits one model. Independent copies must each fit on one GPU.':'If you run out of VRAM, try fewer bits or a smaller model before buying another GPU.')
  el('scale').textContent='Your '+n('cpu')+' cores share '+n('ram')+' GB of RAM. '+(w>n('ram')?'Even one raw copy exceeds host RAM. Check streamed loading.':'Staging one raw copy would leave about '+(n('ram')-w).toFixed(1)+' GB for other work.')+' Ten copies at this precision would occupy about '+(10*w).toFixed(1)+' GB of your '+n('disk')*1000+' GB drive before overhead.'
  el('powerStory').textContent='At '+n('power')+' W under load, one extra hour of load instead of idle each day changes your monthly bill by '+cad((n('power')-n('idle'))*.03*n('rate'))+'.'
@@ -128,7 +136,27 @@ function highlight(){
  links.forEach(a=>a.classList.toggle('active',a===active))
 }
 window.addEventListener('scroll',highlight);highlight()
+const training=()=>el('workload').value==='training'
+const full=()=>el('method').selectedIndex===2
+const precision=()=>training()?(el('method').selectedIndex===0?4:16):n('bits')
+function trainCost(){
+ const b=n('params')
+ return (full()?14*b:16*b*n('adapter')/100)+n('act')
+}
+for(const id of ['run','train'])el(id).onclick=()=>{el('workload').value=id==='train'?'training':'inference';update()}
 function sync(){
+ const ft=training()
+ el('training').hidden=!ft
+ el('conversation').hidden=ft
+ el('cache').parentElement.hidden=el('cache').disabled=ft
+ el('bits').parentElement.hidden=ft
+ el('adapterLabel').hidden=el('adapter').disabled=!ft||full()
+ el('act').disabled=!ft
+ el('run').setAttribute('aria-pressed',!ft)
+ el('train').setAttribute('aria-pressed',ft)
+ el('methodHelp').textContent=['QLoRA freezes a 4-bit base and trains small adapter matrices. Start here when GPU memory is limited. Quantization can add compute overhead.','LoRA freezes a 16-bit base and trains small adapters. It avoids quantizing the base but requires more VRAM.','Full fine-tuning updates every weight. It offers the most flexibility and requires gradients and optimizer state for the entire model.'][el('method').selectedIndex]
+ el('trainMath').textContent=''
+
 const m=catalog[model.value]
 el('params').readOnly=!!m.repo
 if(m.repo)el('params').value=m.p
@@ -143,19 +171,27 @@ if(bad){plan();el('progress').textContent='';el('pick').textContent='Check the h
 el('hero').parentNode.style.opacity=bad?.65:1
 if(bad){plan();el('status').textContent='Check highlighted inputs';for(const id of ['results','cap','money','need','bar','note'])el(id).innerHTML='';return}
 choose()
-const w=n('params')*n('bits')/8,o=w*n('extra')/100,c=n('cache'),total=w+o+c,g=n('count'),capacity=g*n('gpu'),free=capacity-total,h=n('hours'),energy=(n('idle')*(24-h)+n('power')*h)*.03
+const w=n('params')*precision()/8,o=w*n('extra')/100,c=training()?trainCost():n('cache'),total=w+o+c,g=n('count'),capacity=(training()?1:g)*n('gpu'),free=capacity-total,h=n('hours'),energy=(n('idle')*(24-h)+n('power')*h)*.03
 const fmt=x=>x.toLocaleString('en-CA',{maximumFractionDigits:2}),usd=x=>'$'+fmt(x)
 el('need').textContent=fmt(total)
-el('cap').textContent=g+' × '+n('gpu')+' GB = '+capacity+' GB'
+el('cap').textContent=training()?g+' × '+capacity+' GB · per-card fit':g+' × '+n('gpu')+' GB = '+capacity+' GB'
 el('status').textContent=fmt(Math.abs(free))+' GB '+(free<0?'short':'remaining')
 el('status').style.color=free<0?'#ffad92':'#70ebc5'
 const colors=['#9686ff','#63dfce','#ffbf72']
 el('bar').innerHTML=[w,o,c].map((x,i)=>'<div style="width:'+100*x/Math.max(total,capacity)+'%;background:'+colors[i]+'"></div>').join('')
 const target=total<=24?64:total<=48?128:total<=96?192:256
-el('results').innerHTML=[['Weights',fmt(w)+' GB'],['Runtime overhead',fmt(o)+' GB'],['Cache & buffers',fmt(c)+' GB'],['Host RAM target',target+'+ GB'],['Monthly energy',fmt(energy)+' kWh'],['Monthly electricity',usd(energy*n('rate'))],['Heat under load',fmt(n('power')*3.412)+' BTU/h']].map(([label,v],i)=>'<div class=row><span>'+(i<3?'<span style="color:'+colors[i]+'">● </span>':'')+label+'</span><em>'+v+'</em></div>').join('')
+el('results').innerHTML=[['Weights',fmt(w)+' GB'],['Runtime overhead',fmt(o)+' GB'],[training()?'Training states & activations':'Cache & buffers',fmt(c)+' GB'],['Host RAM target',target+'+ GB'],['Monthly energy',fmt(energy)+' kWh'],['Monthly electricity',usd(energy*n('rate'))],['Heat under load',fmt(n('power')*3.412)+' BTU/h']].map(([label,v],i)=>'<div class=row><span>'+(i<3?'<span style="color:'+colors[i]+'">● </span>':'')+label+'</span><em>'+v+'</em></div>').join('')
 el('note').textContent=(free<0?'Try lower precision or at least '+Math.ceil(total/g)+' GB per GPU. ':free<capacity*.1?'Tight fit. Check peak usage. ':'Estimated inference memory fits. ')+(g>1?'Assumes ideal sharding. ':'')+(n('ram')<target?'Below suggested host RAM. ':'')+'Check prices and wall power for this build.'
 shopping()
-story();el('energySummary').textContent=fmt(energy)+' kWh per 30 days · '+cad(energy*n('rate'))+' per month · '+fmt(n('power')*3.412)+' BTU/h under load'
+story()
+if(training()){
+ el('math').textContent=n('params')+' billion parameters at '+precision()+' bits = '+fmt(w)+' GB of base weights.'
+ el('trainMath').textContent=fmt(c-n('act'))+' GB for '+(full()?'gradients and optimizer state':'adapters, gradients and optimizer state')+' + '+fmt(n('act'))+' GB for activations and buffers + '+fmt(o)+' GB runtime overhead.'
+ el('mobileNeed').textContent=el('method').value+' · '+fmt(total)+' GB estimated per GPU.'
+ el('choice').textContent=g+' × '+selected[0]+' · '+fmt(total)+' GB needed on each GPU. Data parallel training keeps a copy on every GPU. Adding cards can increase throughput. Sharding training states needs separate sizing.'
+ el('note').textContent=(free<0?'Insufficient VRAM. Try a smaller base model or QLoRA. ':'Estimated per-card fit. ')+ 'Verify peak memory with a training step.'
+}
+el('energySummary').textContent=fmt(energy)+' kWh per 30 days · '+cad(energy*n('rate'))+' per month · '+fmt(n('power')*3.412)+' BTU/h under load'
 }
 let db={},lines=[],last='',selected
 const key='racklab-v2',condition=()=>el('condition').value
@@ -166,7 +202,7 @@ function persist(){
 }
 function choose(){
  const cost=condition()==='New'?2:3
- const required=(n('params')*n('bits')/8*(1+n('extra')/100)+n('cache'))/n('count')
+ const required=training()?n('params')*precision()/8*(1+n('extra')/100)+trainCost():(n('params')*precision()/8*(1+n('extra')/100)+n('cache'))/n('count')
  const candidates=cards.filter(a=>a[cost]).sort((a,b)=>a[cost]-b[cost])
  const best=candidates.find(a=>a[1]>=required)
  const selector=el('card')
@@ -177,7 +213,7 @@ function choose(){
  el('gpu').disabled=!manual
  if(!manual)el('gpu').value=card[1]
  selected=manual?['Custom GPU',0]:[card[0],card[cost]]
- el('pick').textContent=(best?'Lowest preset price that fits by VRAM: '+n('count')+' × '+best[0]+' · $'+best[cost].toLocaleString()+' each. ':'No preset fits. Try more GPUs or lower precision. ')+(manual?'Enter your price below. ':!best&&selector.value==='auto'?'Showing largest preset. ':'')+'Illustrative CAD prices. Ranking excludes performance and custom quotes.'
+ el('pick').textContent=(best?'Lowest preset price that fits by VRAM: '+n('count')+' × '+best[0]+' · $'+best[cost].toLocaleString()+' each. ':'No preset fits. Try a smaller model. ')+(manual?'Enter your price below. ':!best&&selector.value==='auto'?'Showing largest preset. ':'')+'Illustrative CAD prices. Ranking excludes performance and custom quotes.'
 }
 function shopping(){
  const specs=Array.from({length:n('count')},(_,i)=>[condition()+' '+selected[0]+' · '+n('gpu')+' GB #'+(i+1),selected[1]])
@@ -262,6 +298,8 @@ el('unit').defaultValue=''
 const inputs=[...planner.querySelectorAll('input,select')]
 for(const x of inputs)if(x.tagName==='INPUT'&&!['unit','large'].includes(x.id))x.required=true
 function plan(){
+ el('serve').textContent=training()?'After fine-tuning, compare inference for the deployed model at '+precision()+' bits using a '+n('cache')+' GB cache. This section excludes training states. Switch to Inference to change cache size.':''
+
  const g=n('count'),k=el('future'),v=n('gpu')
  for(const option of k.options)option.disabled=+option.value<g
  if(n('future')<g||!k.value)k.value=g*2
@@ -271,10 +309,10 @@ function plan(){
  el('baseline').textContent='Current build · '+g+' × '+selected[0]+' · '+v+' GB each · '+n('ram')+' GB host RAM. Compare future configurations without changing the BOM.'
  for(const id of ['compare','forecast','explain','hostText','memoryText'])el(id).replaceChildren()
  if(inputs.some(x=>!x.validity.valid)||controls.some(x=>!x.validity.valid)){el('memoryText').textContent='Check highlighted inputs.';return}
- const w=(n('large')||n('params'))*n('bits')/8
+ const w=(n('large')||n('params'))*precision()/8
  const all=w*(1+n('extra')/100)+n('cache'),r=n('reserve'),mode=el('mode').selectedIndex
  const gb=x=>Number(x.toFixed(2))+' GB'
- el('memoryText').textContent=f+' × '+v+' GB = '+f*v+' GB physical VRAM. One copy at '+n('bits')+' bits uses '+gb(w)+' weights and '+gb(all-w)+' cache and overhead before per-card reserve.'
+ el('memoryText').textContent=f+' × '+v+' GB = '+f*v+' GB physical VRAM. One copy at '+precision()+' bits uses '+gb(w)+' weights and '+gb(all-w)+' cache and overhead before per-card reserve.'
  diagram(f,mode);const styles=['Tensor','Pipeline','Replicas']
  let table='<table><thead><tr><th>GPUs</th>'+styles.map((s,i)=>'<th class="'+(i===mode?'focus':'')+'">'+s+'</th>').join('')+'</tr></thead><tbody>'
  for(const j of [...new Set([g,f,2,4,8].filter(x=>x>=g))].sort((a,b)=>a-b)){
@@ -315,14 +353,15 @@ el('csv').onclick=()=>{
  const quote=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
  const a=document.createElement('a');a.download='rack-bom.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
-el('reset').onclick=()=>{delete db.expansion;inputs.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);controls.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);el('future').value=2;model.value='q3-14';update()}
+el('reset').onclick=()=>{delete db.expansion;el('workload').value='inference';inputs.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);controls.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);el('future').value=2;model.value='q3-14';update()}
 el('save').onclick=()=>{
-const data=selected[0]+"\n"+controls.map(c=>c.parentNode.firstChild.textContent+' = '+(c.tagName==='SELECT'?c.selectedOptions[0].text:c.value)).join('\n')
+const data=(training()?el('method').value+' · '+el('mobileNeed').textContent:'Inference')+'\n'+selected[0]+"\n"+controls.filter(c=>c.type!=='hidden'&&!c.disabled&&!c.parentElement.hidden&&(training()||c.id!=='method')).map(c=>c.parentNode.firstChild.textContent+' = '+(c.tagName==='SELECT'?c.selectedOptions[0].text:c.value)).join('\n')
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data+'\n\n'+document.querySelector('aside').innerText+'\n'+planner.innerText],{type:'text/plain'}));a.download='rack-build.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 if(!db.expansion)el('future').value=2; if(db.expansion)for(const c of inputs)c.value=db.expansion[c.id]??c.value
-if(db.settings){for(const c of controls)c.value=db.settings[c.id];update()}else el('reset').click()
+if(db.settings){for(const c of controls)if(c.id in db.settings)c.value=db.settings[c.id];update()}else el('reset').click()
 </script></html>
+
 
 
 
