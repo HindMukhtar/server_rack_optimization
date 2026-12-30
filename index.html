@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Racklab | AI server configurator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#192338;font:15px/1.5 Arial,sans-serif}main,nav{width:min(1110px,93%);margin:auto}header{background:white;border-bottom:1px solid #dde1e8}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:70px}b{font-size:21px;letter-spacing:-1px}i{color:#584ce1;font-style:normal}button,select,input{border:1px solid #d6dae4;border-radius:8px;padding:11px;background:white;font:inherit;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#8073ff}button:last-child{background:#5446db;color:white;border-color:transparent}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-2px;margin:32px 0 0}p{color:#606a7e;margin:4px 0 22px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}section,aside{background:white;border:1px solid #dde1ea;border-radius:16px;padding:24px;margin-bottom:18px;min-width:0}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 18px}h2 i{font:14px monospace;margin-right:10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:13px;color:#525d70;font-weight:bold;min-width:0}input,select{display:block;margin-top:6px;width:100%;font-weight:400;font-size:15px;color:#18223a}.wide{grid-column:1/-1}aside{position:sticky;top:14px;background:#151932;color:white;border:0;overflow:hidden}small{font:12px monospace;letter-spacing:1px;color:#babee0}strong{font-size:38px;letter-spacing:-1.6px}#hero{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 85%,#373274,transparent 60%)}#rack{width:41%;max-width:180px}#status{color:#70ebc5;font-size:14px}#bar{height:14px;background:#383e59;border-radius:5px;display:flex;overflow:hidden;margin:16px 0}aside .row{padding:10px 0;border-bottom:1px solid #333852;color:#c3cae1;font-size:14px}em{font-style:normal;color:white;font-weight:bold}aside p{color:#c3cae1;font-size:13px;margin:16px 0}summary{font-weight:bold}details p{font-size:14px;margin:12px 0 0}a{color:#5545cf}#hint{font-size:13px}#money{color:#80ebce;font-size:25px}#results{margin-top:14px}button{font-size:14px}input:invalid{border-color:red}input:read-only{background:#f2f3f8} @media(max-width:780px){.grid{display:flex;flex-direction:column;gap:0}.grid>*{width:100%}aside{position:static}section,aside{padding:17px}button{padding:9px}.fields{gap:12px}nav b{font-size:18px}}
-.part{display:grid;grid-template-columns:1fr 120px;gap:10px;border-top:1px solid #dde1ea;padding:15px 0;align-items:center}.part input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0;accent-color:#5446db}.part label:first-child{font-size:15px;color:#192338}.part small,#local{font:13px Arial;color:#646880}.part.done{background:#effbf6}#pick{background:#efedff;padding:14px;border-radius:9px;color:#40389d}#progress{color:#70ebc5;margin:14px 0}#bill input{min-width:0}.part a{overflow-wrap:anywhere}textarea{width:100%;font:14px Arial;padding:9px;border:1px solid #d6dae4;border-radius:8px;resize:vertical;margin-top:5px}</style>
+.part{display:grid;grid-template-columns:1fr 120px;gap:10px;border-top:1px solid #dde1ea;padding:15px 0;align-items:center}.part input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0;accent-color:#5446db}.part label:first-child{font-size:15px;color:#192338}.part small,#local{font:13px Arial;color:#646880}.part.done{background:#effbf6}#pick{background:#efedff;padding:14px;border-radius:9px;color:#40389d}#progress{color:#70ebc5;margin:14px 0}#bill input{min-width:0}.part a{overflow-wrap:anywhere}textarea{width:100%;font:14px Arial;padding:9px;border:1px solid #d6dae4;border-radius:8px;resize:vertical;margin-top:5px}.sources{display:flex;gap:7px;flex-wrap:wrap}.sources a{font-size:13px;padding:5px 9px;background:#efedff;border-radius:6px;text-decoration:none}.sources a:hover{text-decoration:underline}.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.offer{background:#f5f6fb;border-radius:9px;padding:10px;min-width:0}.offer output{display:block;margin:10px 0;font-size:13px;color:#4336a2}.offer button{width:100%;padding:8px}.offer button:disabled{background:#dddfea;color:#555970;cursor:default}.offer label{display:block;margin-bottom:8px}.part{grid-template-columns:minmax(0,1fr) 110px}.part summary{color:#5243bb;font-size:14px}.part details p{margin-bottom:10px}.offer a{font-size:13px}@media(max-width:530px){.quotes{grid-template-columns:1fr}}</style>
 <header><nav><b><i>▤</i> Racklab</b><div><button id=reset>Reset</button> <button id=save>↓ Export build</button></div></nav></header>
 <main><h1>AI rack configurator</h1><p>Size your local AI server and compare hardware costs in CAD.</p>
 <div class=grid><div>
@@ -14,7 +14,7 @@
 <div id=hint class=wide></div></div></section>
 <section><h2><i>02</i>Server hardware</h2><div class=fields><label>GPU condition<select id=condition><option>New</option><option>Used</option></select></label><label>GPU selection<select id=card><option value="auto">Automatic</option></select></label><div class=wide id=pick></div></div><p></p><div class=fields id=hardware></div></section>
 <section><h2><i>03</i>Budget & power</h2><p>Edit component prices in the bill below. Enter whole-system power for your build.</p><div class=fields id=budget></div></section>
-<section id=bom><h2><i>04</i>Bill of materials</h2><p>Example CAD prices before tax. Confirm socket, PCIe slots, PSU capacity, rack depth and cooling before ordering.</p><div class=row><button id=csv>↓ BOM CSV</button><span id=local></span></div><div id=bill></div></section><section><details><summary>How the estimates work</summary><p>Inference weights use billions of total parameters × bits ÷ 8 in decimal GB. Add percentage overhead and your total cache allowance across sessions. Increase that allowance for longer contexts or more users. Check actual memory with your runtime. Fine-tuning needs separate sizing.</p><p>Multiple GPUs assume ideal model sharding. Verify runtime support, per-card allocation, PCIe lanes, chassis clearance, power and cooling. Host RAM guidance follows rough capacity tiers. Monthly energy assumes 30 days. Heat uses 3.412 BTU/h per watt.</p></details></section></div>
+<section id=bom><h2><i>04</i>Bill of materials</h2><p>Search retailers, then enter quotes manually in CAD before tax, including shipping. The preferred product sets the build total. Starting prices are examples. Confirm socket, PCIe slots, PSU capacity, rack depth and cooling before ordering.</p><div class=row><button id=csv>↓ BOM CSV</button><span id=local></span></div><div id=bill></div></section><section><details><summary>How the estimates work</summary><p>Inference weights use billions of total parameters × bits ÷ 8 in decimal GB. Add percentage overhead and your total cache allowance across sessions. Increase that allowance for longer contexts or more users. Check actual memory with your runtime. Fine-tuning needs separate sizing.</p><p>Multiple GPUs assume ideal model sharding. Verify runtime support, per-card allocation, PCIe lanes, chassis clearance, power and cooling. Host RAM guidance follows rough capacity tiers. Monthly energy assumes 30 days. Heat uses 3.412 BTU/h per watt.</p></details></section></div>
 <aside aria-live=polite><small>BUILD SUMMARY</small><div id=hero><div><strong id=need></strong> GB<br><small>EST. VRAM</small><div id=status></div></div><svg id=rack viewBox="0 0 180 170" aria-hidden=true></svg></div><div class=row><span>GPU memory</span><em id=cap></em></div><div id=bar></div><div id=results></div><p id=note></p><div class=row>Estimated total <em id=money></em></div><div id=progress></div><a style="color:white" href="#bom">View shopping checklist ↓</a></aside></div></main>
 <script>
 const catalog = {"custom": {"name": "Custom parameter size", "p": 14, "type": "Custom", "repo": ""}, "r1-7": {"name": "DeepSeek-R1-Distill-Qwen-7B", "p": 7, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"}, "r1-8": {"name": "DeepSeek-R1-Distill-Llama-8B", "p": 8, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"}, "r1-14": {"name": "DeepSeek-R1-Distill-Qwen-14B", "p": 14, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"}, "r1-32": {"name": "DeepSeek-R1-Distill-Qwen-32B", "p": 32, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"}, "r1-70": {"name": "DeepSeek-R1-Distill-Llama-70B", "p": 70, "type": "Dense reasoning", "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"}, "r1": {"name": "DeepSeek-R1 (full)", "p": 671, "type": "MoE; 37B active", "repo": "deepseek-ai/DeepSeek-R1"}, "q3-4": {"name": "Qwen3-4B", "p": 4, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-4B"}, "q3-8": {"name": "Qwen3-8B", "p": 8, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-8B"}, "q3-14": {"name": "Qwen3-14B", "p": 14, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-14B"}, "q3-32": {"name": "Qwen3-32B", "p": 32, "type": "Dense hybrid reasoning", "repo": "Qwen/Qwen3-32B"}, "q3-30": {"name": "Qwen3-30B-A3B", "p": 30, "type": "MoE; 3B active", "repo": "Qwen/Qwen3-30B-A3B"}, "q3-235": {"name": "Qwen3-235B-A22B", "p": 235, "type": "MoE; 22B active", "repo": "Qwen/Qwen3-235B-A22B"}, "ll3-8": {"name": "Llama 3.1 8B Instruct", "p": 8, "type": "Dense chat", "repo": "meta-llama/Llama-3.1-8B-Instruct"}, "ll3-70": {"name": "Llama 3.1 70B Instruct", "p": 70, "type": "Dense chat", "repo": "meta-llama/Llama-3.1-70B-Instruct"}, "gem4": {"name": "Gemma 3 4B IT", "p": 4, "type": "Vision-language", "repo": "google/gemma-3-4b-it"}, "gem12": {"name": "Gemma 3 12B IT", "p": 12, "type": "Vision-language", "repo": "google/gemma-3-12b-it"}, "gem27": {"name": "Gemma 3 27B IT", "p": 27, "type": "Vision-language", "repo": "google/gemma-3-27b-it"}, "m7": {"name": "Mistral 7B Instruct v0.3", "p": 7, "type": "Dense chat", "repo": "mistralai/Mistral-7B-Instruct-v0.3"}, "mix": {"name": "Mixtral 8x7B Instruct", "p": 46.7, "type": "MoE; about 13B active", "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1"}, "phi": {"name": "Phi-4", "p": 14, "type": "Dense reasoning", "repo": "microsoft/phi-4"}, "bge": {"name": "BGE-M3", "p": 0.568, "type": "Embedding encoder", "repo": "BAAI/bge-m3"}, "qvl": {"name": "Qwen2.5-VL-7B Instruct", "p": 7, "type": "Vision-language", "repo": "Qwen/Qwen2.5-VL-7B-Instruct"}};
@@ -97,17 +97,60 @@ function shopping(){
  lines.forEach((item,i)=>{
  const row=document.createElement('div')
  row.className='part'
- row.innerHTML='<label><input type=checkbox><span></span></label><label>CAD / unit<input type=number min=0 step=0.01 required></label><label class=wide>Product link <a target="_blank" rel="noopener noreferrer">Open ↗</a><input type=url placeholder="https://…"></label><label class=wide>Notes<textarea rows=1 placeholder="Part number, seller, order details"></textarea></label>'
+ row.innerHTML='<label><input type=checkbox><span></span></label><label>CAD / unit<input type=number min=0 step=0.01 required></label><div class="wide sources"></div><label class=wide>Preferred product / seller<input type=text placeholder="Model or listing name"></label><label class=wide>Product link <a target="_blank" rel="noopener noreferrer">Open ↗</a><input type=url placeholder="https://…"></label><label class=wide>Notes<textarea rows=1 placeholder="Part number, seller, order details"></textarea></label>'
  row.querySelector('span').textContent=item.name
- const [check,price,url,notes]=row.querySelectorAll('input,textarea'),link=row.querySelector('a')
+ const [check,price,title,url,notes]=row.querySelectorAll('input,textarea'),link=row.querySelector('a')
+ title.value=item.product||''
  check.checked=item.done;price.value=item.price;url.value=item.url;notes.value=item.notes
  function paint(){
  row.classList.toggle('done',item.done)
  link.hidden=true;link.removeAttribute('href')
  try{let u=new URL(item.url);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.hidden=false}}catch{}
  }
- row.oninput=()=>{Object.assign(item,{done:check.checked,price:price.validity.valid?+price.value:null,url:url.value,notes:notes.value});paint();sum();persist()}
- paint();el('bill').append(row)
+ row.oninput=()=>{Object.assign(item,{product:title.value,done:check.checked,price:price.validity.valid?+price.value:null,url:url.value,notes:notes.value});paint();compare();sum();persist()}
+ const searches=[
+ n('cpu')+' core desktop CPU', 'motherboard '+n('count')+' GPU PCIe x16',
+ n('ram')+'GB RAM kit', n('disk')+'TB NVMe SSD', n('size')+'U GPU server chassis',
+ 'power supply '+n('count')+' GPU '+selected[0], 'server CPU cooler '+n('size')+'U',
+ '19 inch server rack rails '+n('size')+'U','rack mount PDU Canada']
+ const query=i<n('count')?condition()+' '+selected[0]+(selected[0].includes('16GB')?'':' '+n('gpu')+'GB'):searches[i-n('count')]
+ const q=encodeURIComponent(query)
+ const site=domain=>'https://www.google.com/search?q=site%3A'+domain+'%20'+q
+ for(const [shop,href] of Object.entries({'Amazon.ca':'https://www.amazon.ca/s?k='+q,'Newegg':'https://www.newegg.ca/p/pl?d='+q,'eBay':'https://www.ebay.ca/sch/i.html?_nkw='+q,'Canada Computers':site('canadacomputers.com'),'Memory Express':site('memoryexpress.com'),'Kijiji':site('kijiji.ca')})){
+ const a=document.createElement('a');a.href=href;a.textContent=shop+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.title=(href.includes('google.com')?'Google site search: ':'Search: ')+query
+ row.querySelector('.sources').append(a)
+ }
+ const panel=document.createElement('details');panel.className='wide'
+ panel.innerHTML='<summary>Compare products</summary><p>Enter up to two alternatives. Choosing one keeps the previous selection here. Notes and purchase status belong to this BOM line. Canada Computers, Memory Express and Kijiji open in Google.</p><div class=quotes></div>'
+ row.insertBefore(panel,notes.parentElement)
+ item.offers??=[{},{ }]
+ const views=item.offers.map((offer,j)=>{
+ const box=document.createElement('div');box.className='offer'
+ box.innerHTML='<label>Option '+(j+1)+' · product / seller<input placeholder="Model or seller"></label><label>CAD before tax<input type=number min=0 step=0.01 required></label><label>Product URL<input type=url placeholder="https://…"></label><a target="_blank" rel="noopener noreferrer">Open listing ↗</a><output></output><button>Use this product</button>'
+ panel.querySelector('.quotes').append(box)
+ const [name,cost,href]=box.querySelectorAll('input'),go=box.querySelector('a'),use=box.querySelector('button')
+ function fill(){name.value=offer.product||'';cost.value=offer.price??'';href.value=offer.url||''}
+ fill()
+ box.oninput=e=>{e.stopPropagation();Object.assign(offer,{product:name.value,price:cost.validity.valid?+cost.value:null,url:href.value});compare();persist()}
+ use.onclick=()=>{
+ const prev={product:item.product||'',price:item.price,url:item.url}
+ title.value=offer.product;price.value=offer.price;url.value=offer.url
+ Object.assign(offer,prev);fill();row.oninput()
+ }
+ return ()=>{
+ go.hidden=true;go.removeAttribute('href')
+ try{const u=new URL(href.value);if(['https:','http:'].includes(u.protocol)){go.href=u.href;go.hidden=false}}catch{}
+ const valid=cost.validity.valid,delta=+cost.value-item.price
+ use.disabled=!valid||(!name.value.trim()&&go.hidden)||(href.value&&go.hidden)
+ box.querySelector('output').textContent=href.value&&go.hidden?'Use an http or https link':!valid?'Enter a quote':item.price==null?'Current price missing':delta===0?'Same price':cad(Math.abs(delta))+(delta<0?' less':' more')
+ }
+ })
+ function compare(){
+ views.forEach(refresh=>refresh())
+ const prices=item.offers.map(o=>o.price).filter(Number.isFinite)
+ panel.querySelector('summary').textContent='Compare products'+(prices.length?' · lowest alternative '+cad(Math.min(...prices)):'')
+ }
+ compare();paint();el('bill').append(row)
  })
  }
  sum();persist()
@@ -123,7 +166,7 @@ function sum(){
 }
 document.oninput=document.onchange=e=>{if(!el('bill').contains(e.target))update()}
 el('csv').onclick=()=>{
- const rows=[['Item','Qty','CAD before tax','CAD incl. tax','Purchased','Link','Notes'],...lines.map(l=>[l.name,1,l.price,(l.price*(1+n('tax')/100)).toFixed(2),l.done?'Yes':'No',l.url,l.notes])]
+ const rows=[['Item','Preferred product','Qty','CAD before tax','CAD incl. tax','Purchased','Link','Notes'],...lines.map(l=>[l.name,l.product||"",1,l.price,(l.price*(1+n('tax')/100)).toFixed(2),l.done?'Yes':'No',l.url,l.notes])]
  const quote=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
  const a=document.createElement('a');a.download='rack-bom.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
@@ -134,3 +177,4 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data+'\
 try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 if(db.settings){for(const c of controls)c.value=db.settings[c.id];update()}else el('reset').click()
 </script></html>
+
