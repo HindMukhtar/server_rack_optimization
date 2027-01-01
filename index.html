@@ -70,6 +70,25 @@ const cards=[
 ['RTX 3060',12,420,250],['RTX 5060 Ti 16GB',16,720,550],['RTX 3090',24,null,1250],['RTX 4090',24,null,2400],['RTX 5090',32,4200,3400],['RTX A6000',48,6900,4500],['RTX PRO 6000 Blackwell',96,13000,10500]]
 for(const [name] of cards)el('card').add(new Option(name,name))
 el('card').add(new Option('Custom VRAM','custom'))
+const processors=[
+ ['AMD Ryzen 7 9700X',8,16,400,'AM5','A starting point for one GPU, local chat and light retrieval.'],
+ ['AMD Ryzen 9 9900X',12,24,550,'AM5','For data preparation, a vector database and multiple services alongside GPU inference.'],
+ ['AMD Ryzen 9 9950X',16,32,800,'AM5','Consider this for parallel dataset processing or several busy virtual machines.'],
+ ['Intel Core Ultra 5 245K',14,14,350,'LGA1851','6 performance + 8 efficiency cores. A starting point for inference with background services.'],
+ ['Intel Core Ultra 7 265K',20,20,490,'LGA1851','8 performance + 12 efficiency cores. Useful for mixed workloads like API serving and indexing.'],
+ ['Intel Core Ultra 9 285K',24,24,820,'LGA1851','8 performance + 16 efficiency cores. Consider this for many concurrent CPU tasks.']
+]
+const cpuField=el('cpu').parentElement
+cpuField.insertAdjacentHTML('beforebegin','<div class=wide><h3>Choose your processor</h3><p>GPU memory determines model fit. CPU cores help prepare data and run services in parallel. Thread counts alone cannot predict speed across architectures. Prices are examples. Edit them in the parts list and update wall power separately.</p><label>CPU model<select id=processor><option value="">Custom · choose by core count</option></select></label><div id=cpuGuide class=lesson aria-live=polite></div></div>')
+for(const [name,cores,threads,price] of processors)el('processor').add(new Option(name+' · '+cores+' cores · $'+price+' CAD',name))
+const processor=()=>processors.find(p=>p[0]===el('processor').value)
+function processorGuide(){
+ const p=processor()
+ cpuField.hidden=!!p
+ el('cpu').disabled=!!p
+ const note=n('count')>2?' For three or more GPUs, investigate workstation platforms before buying.':n('count')===2?' Confirm two CPU-connected slots support x8/x8 with your SSDs installed.':' Planning a second GPU? Check x8/x8 support and spacing before buying.'
+ el('cpuGuide').textContent=(p?p[1]+' cores · '+p[2]+' threads · '+p[4]+' · DDR5. '+p[5]+' Check BIOS, memory capacity and cooler fit.':'Keep your existing core-based estimate or pick an AMD or Intel model. ')+note
+}
 const controls=[...document.querySelectorAll('select,input')].filter(x=>!x.closest('#expand'))
 const lessons=[
 ['GPU','Runs the matrix operations behind each token. VRAM determines what fits. Memory bandwidth, compute and the inference engine affect speed. Check card thickness, length, power connectors and driver support. For used cards, ask for a sustained load test and return terms.'],
@@ -89,7 +108,7 @@ function story(){
  el('mobileNeed').textContent='Including runtime and cache: '+el('need').textContent+' GB estimated VRAM. Next, choose a GPU that can hold it.';el('use').textContent=task+(['q3-30','q3-235','mix','r1'].includes(k)?' This mixture-of-experts model activates only some experts per token. Plan storage for all experts.':'')
  el('math').textContent=b+' billion × '+precision()+' bits ÷ 8 = '+Number(w.toFixed(3))+' GB of weights. '+(precision()<16?'At 16 bits the same weights would take '+(b*2).toFixed(1)+' GB.':'At 4 bits the raw weights would take '+(b/2).toFixed(2)+' GB.')+' Actual files also contain metadata.'
  el('choice').textContent='Estimated VRAM demand: '+el('need').textContent+' GB. '+selected[0]+' · '+n('count')+' × '+n('gpu')+' GB. '+(n('count')>1?'Your build estimate splits one model. Independent copies must each fit on one GPU.':'If you run out of VRAM, try fewer bits or a smaller model before buying another GPU.')
- el('scale').textContent='Your '+n('cpu')+' cores share '+n('ram')+' GB of RAM. '+(w>n('ram')?'Even one raw copy exceeds host RAM. Check streamed loading.':'Staging one raw copy would leave about '+(n('ram')-w).toFixed(1)+' GB for other work.')+' Ten copies at this precision would occupy about '+(10*w).toFixed(1)+' GB of your '+n('disk')*1000+' GB drive before overhead.'
+ el('scale').textContent='Your '+(processor()?.[1]??n('cpu'))+' cores share '+n('ram')+' GB of RAM. '+(w>n('ram')?'Even one raw copy exceeds host RAM. Check streamed loading.':'Staging one raw copy would leave about '+(n('ram')-w).toFixed(1)+' GB for other work.')+' Ten copies at this precision would occupy about '+(10*w).toFixed(1)+' GB of your '+n('disk')*1000+' GB drive before overhead.'
  el('powerStory').textContent='At '+n('power')+' W under load, one extra hour of load instead of idle each day changes your monthly bill by '+cad((n('power')-n('idle'))*.03*n('rate'))+'.'
 }
 function draw(){
@@ -163,6 +182,7 @@ if(m.repo)el('params').value=m.p
 el('hint').innerHTML=m.type+(m.repo?' · <a target="_blank" rel="noopener" href="https://huggingface.co/'+m.repo+'">Model card ↗</a>':' · Enter your own parameter count')
 }
 function update(){
+processorGuide()
 sync()
 const bad=controls.some(c=>!c.validity.valid)
 el('save').disabled=el('csv').disabled=bad
@@ -217,7 +237,8 @@ function choose(){
 }
 function shopping(){
  const specs=Array.from({length:n('count')},(_,i)=>[condition()+' '+selected[0]+' · '+n('gpu')+' GB #'+(i+1),selected[1]])
- specs.push(['CPU · '+n('cpu')+' cores',n('cpu')*35],['Motherboard · '+n('cpu')+' cores / '+n('count')+' GPU slots',300+100*(n('count')-1)],['Memory · '+n('ram')+' GB',n('ram')*3],['NVMe · '+n('disk')+' TB',n('disk')*95],['Rack chassis · '+n('size')+'U',100+n('size')*50],['Power supply · '+n('count')+' GPU build',150+100*n('count')],['CPU cooler & fans',120],['Rack & rails',350],['Power distribution & cables',100])
+ const p=processor(),socket=p?.[4]||''
+ specs.push(p?['CPU · '+p[0],p[3]]:['CPU · '+n('cpu')+' cores',n('cpu')*35],['Motherboard · '+(socket||n('cpu')+' cores')+' / '+n('count')+' GPU slots',300+100*(n('count')-1)],['Memory · '+n('ram')+' GB',n('ram')*3],['NVMe · '+n('disk')+' TB',n('disk')*95],['Rack chassis · '+n('size')+'U',100+n('size')*50],['Power supply · '+n('count')+' GPU build',150+100*n('count')],['CPU cooler & fans'+(socket?' · '+socket:''),120],['Rack & rails',350],['Power distribution & cables',100])
  const identity=JSON.stringify(specs)
  if(last!==identity){
  last=identity
@@ -238,9 +259,9 @@ function shopping(){
  }
  row.oninput=()=>{Object.assign(item,{product:title.value,done:check.checked,price:price.validity.valid?+price.value:null,url:url.value,notes:notes.value});paint();compare();sum();persist()}
  const searches=[
- n('cpu')+' core desktop CPU', 'motherboard '+n('count')+' GPU PCIe x16',
+ p?p[0]:n('cpu')+' core desktop CPU', socket+' motherboard '+n('count')+' GPU PCIe x16',
  n('ram')+'GB RAM kit', n('disk')+'TB NVMe SSD', n('size')+'U GPU server chassis',
- 'power supply '+n('count')+' GPU '+selected[0], 'server CPU cooler '+n('size')+'U',
+ 'power supply '+n('count')+' GPU '+selected[0], socket+' server CPU cooler '+n('size')+'U',
  '19 inch server rack rails '+n('size')+'U','rack mount PDU Canada']
  const query=i<n('count')?condition()+' '+selected[0]+(selected[0].includes('16GB')?'':' '+n('gpu')+'GB'):searches[i-n('count')]
  const q=encodeURIComponent(query)
@@ -355,12 +376,13 @@ el('csv').onclick=()=>{
 }
 el('reset').onclick=()=>{delete db.expansion;el('workload').value='inference';inputs.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);controls.forEach(c=>c.tagName==='SELECT'?c.selectedIndex=0:c.value=c.defaultValue);el('future').value=2;model.value='q3-14';update()}
 el('save').onclick=()=>{
-const data=(training()?el('method').value+' · '+el('mobileNeed').textContent:'Inference')+'\n'+selected[0]+"\n"+controls.filter(c=>c.type!=='hidden'&&!c.disabled&&!c.parentElement.hidden&&(training()||c.id!=='method')).map(c=>c.parentNode.firstChild.textContent+' = '+(c.tagName==='SELECT'?c.selectedOptions[0].text:c.value)).join('\n')
+const data=(processor()?el('cpuGuide').textContent+'\n':'')+(training()?el('method').value+' · '+el('mobileNeed').textContent:'Inference')+'\n'+selected[0]+"\n"+controls.filter(c=>c.type!=='hidden'&&!c.disabled&&!c.parentElement.hidden&&(training()||c.id!=='method')).map(c=>c.parentNode.firstChild.textContent+' = '+(c.tagName==='SELECT'?c.selectedOptions[0].text:c.value)).join('\n')
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data+'\n\n'+document.querySelector('aside').innerText+'\n'+planner.innerText],{type:'text/plain'}));a.download='rack-build.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 if(!db.expansion)el('future').value=2; if(db.expansion)for(const c of inputs)c.value=db.expansion[c.id]??c.value
 if(db.settings){for(const c of controls)if(c.id in db.settings)c.value=db.settings[c.id];update()}else el('reset').click()
 </script></html>
+
 
 
 
