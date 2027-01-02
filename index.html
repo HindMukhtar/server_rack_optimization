@@ -315,6 +315,7 @@ function shopping(){
  const info=document.createElement('details');info.className='info'
  info.innerHTML='<summary>Details</summary><p>'+lesson(i)[1]+'</p>'
  title.parentElement.className=''
+ info.insertAdjacentHTML('beforeend','<button class="learn" data-guide="'+lessons.indexOf(lesson(i))+'">Technical deep dive ↗</button>')
  info.append(row.querySelector('.sources'),url.parentElement,panel,notes.parentElement)
  row.append(info)
  compare();paint();el('bill').append(row)
@@ -393,7 +394,242 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data+'\
 try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 if(!db.expansion)el('future').value=2; if(db.expansion)for(const c of inputs)c.value=db.expansion[c.id]??c.value
 if(db.settings){for(const c of controls)if(c.id in db.settings)c.value=db.settings[c.id];update()}else el('reset').click()
-</script></html>
+</script><style>
+.learn{color:#473ac1!important;background:#f0eeff!important;border:1px solid #ded9ff!important;padding:7px 11px;margin:5px 0;font-size:13px;font-weight:600}
+.learn:hover,#book button:hover{outline:2px solid #9d97f2}
+#book{width:min(960px,96vw);max-height:92dvh;padding:0;border:0;border-radius:18px;color:#19233b;overflow:hidden}
+#book::backdrop{background:#111833ab}
+body:has(#book[open]){overflow:hidden}
+#book header{background:#171b36;color:white;padding:12px 20px}
+#book header button{padding:6px 13px}
+#reader{display:grid;grid-template-columns:193px minmax(0,1fr);height:calc(90dvh - 65px)}
+#chapters{background:#f2f4fa;overflow:auto;padding:10px}
+#chapters button{display:block;text-align:left;width:100%;background:transparent;color:#394562;border:none;margin:2px 0}
+#chapters button[aria-current=true]{background:#5043cc;color:white}
+#page{padding:22px clamp(15px,4vw,44px) 42px;overflow:auto;line-height:1.65;overscroll-behavior:contain}
+#page h2{font-size:28px;line-height:1.15;margin-bottom:12px}
+#page h3{font-size:18px}
+#page p{color:#43506a;margin:8px 0 15px}
+#page table{width:100%;font-size:14px;border-collapse:collapse}
+#page th,#page td{padding:8px;text-align:left;border-bottom:1px solid #dde1ed}
+#page th{background:#eef0f7}
+#page .scroll{overflow:auto}
+#page .tier{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;color:white;background:#27325b;font-size:13px;margin:auto;border-radius:6px}
+#page .tier span:last-child{text-align:right}
+#page .arrow{text-align:center;color:#6255ce;line-height:19px}
+#page .lane{display:grid;gap:2px;margin:12px 0}
+#page .lane span{background:#5c50d2;color:white;text-align:center;border-radius:3px;font-size:12px}
+#page .next{margin-top:18px}
+@media(max-width:680px){#reader{display:flex;flex-direction:column}#chapters{display:flex;flex:none;gap:6px;padding:5px}#chapters button{white-space:nowrap;width:auto}#page .tier{width:100%!important;font-size:12px}#page table{font-size:12px}}
+</style>
+<dialog id=book aria-labelledby=booktitle><header class=row><strong style="font-size:18px;letter-spacing:0" id=booktitle>Racklab / Technical guides</strong><button id=closeBook>Back to build ×</button></header><div id=reader><div id=chapters></div><article id=page tabindex=0></article></div></dialog>
+<script>
+{
+const names=['GPU & VRAM','CPU','Motherboard','System RAM','NVMe storage','Chassis','Power supply','Cooling','Rack & rails','Power distribution','Memory hierarchy','PCIe & bandwidth']
+const topics=[
+`What fits on the GPU?
+A model generates a token by running many small calculations over its weights. The GPU spreads this work across many threads. Its local memory, VRAM, must hold the resident weights and the working data.
+#Capacity, speed and reuse
+At 4 bits, 8 billion weights occupy roughly 4 GB before metadata. A 16-bit copy needs 16 GB. A long conversation adds cached keys and values. Training adds activations, gradients and optimizer state.
+|Question|Look at|Test
+|Will it fit?|Free VRAM at peak|Longest prompt or full training step
+|How fast is chat?|Memory bandwidth and kernels|Tokens/s for one stream
+|How many users?|Batching and cache capacity|Throughput and p95 latency
+#Why batching helps
+If one token requires streaming 4 GB at 400 GB/s, the ideal transfer time is 10 ms. A batch can reuse weights across requests, increasing useful work per byte. It can also delay individual users. Measure both time to first token and steady generation.
+#Two cards
+Two 16 GB GPUs can each serve a copy that fits in 16 GB. Fitting a 25 GB model requires splitting it or offloading. Check runtime support, card spacing and GPU communication before adding a second card.
+!Run a realistic prompt and record peak VRAM. Compare that with the estimate before committing to a larger model.`,
+`Inside the CPU
+Your CPU prepares batches, runs retrieval and coordinates requests. A faster GPU can still sit idle when data preparation cannot keep up.
+#AMD and Intel are vendors. Arm and x86 are instruction sets.
+The instruction set defines the registers and operations software can use. The microarchitecture determines how a particular chip executes them. Linux runs on both. Check compiled libraries, drivers and container images for linux/amd64 or linux/arm64.
+|Feature|x86-64|Arm AArch64
+|Examples|Ryzen, Core Ultra|Apple Silicon, Graviton
+|Instruction encoding|Variable length|A64 uses 32-bit instructions
+|Arithmetic|Can read a memory operand|Usually load, compute, store
+|General registers|16 conventional 64-bit|31 general 64-bit
+|Vectors|SSE, AVX2, optional AVX-512|NEON, optional SVE
+RISC and CISC describe design traditions. Counting assembly instructions alone cannot predict performance. Unified memory on Apple Silicon is a system design choice, independent of the Arm instruction set.
+#Compare the two desktop designs
+|Specification|Ryzen 9 9900X|Core Ultra 7 265K
+|Physical cores|12 Zen 5|8 performance + 12 efficiency
+|Hardware threads|24|20
+|Vector support|AVX-512|AVX2
+|Socket|AM5|LGA1851
+The Ryzen gives you similar cores for controlled placement experiments. Intel lets you explore moving background services to efficiency cores. These differences are model-specific. Compare complete board costs and measured power under your workload.
+#Cores, threads and execution units
+A physical core contains execution units. SMT gives two hardware threads separate architectural state while sharing those units. A second thread can use spare capacity or compete for the same resources. Software workers are scheduled onto the available hardware threads.
+#General-purpose and vector registers
+Both can participate in computation. RAX holds a 64-bit integer or address. XMM, YMM and ZMM hold 128, 256 and 512 bits respectively on supporting CPUs. Their matching register numbers overlap. The execution units perform arithmetic on the values. The 64 in x86-64 refers to general-purpose architecture, not maximum vector width.
+@lanes
+A vector FMA computes a × b + c in each active lane. A 512-bit FP32 FMA represents 32 floating-point operations. Wider registers help only when the code uses them and data arrives fast enough.
+#Profile before buying more cores
+Hold the worker count constant. Compare separate physical cores with sibling threads, then increase workers. Record requests/s, p95 latency, instructions per cycle, cache misses, memory bandwidth and energy per request. A busy core can spend cycles waiting for data.
+!For one GPU serving chat, prioritize model fit. For CPU embeddings and several GPUs, compare memory channels and PCIe connectivity before paying for more cores.
+@memory`,
+`How the motherboard connects the build
+A matching socket is the first check. The chipset, BIOS and board layout determine which combinations actually work. Voltage regulators supply the CPU, DIMM slots connect to its memory controller and PCIe slots route lanes to expansion cards.
+|Platform|Socket|Memory layout
+|Ryzen 9000 desktop|AM5|2 channels, DDR5 UDIMM
+|Core Ultra 200S|LGA1851|2 channels, DDR5 UDIMM
+|Threadripper on TRX50|sTR5|4 channels, DDR5 RDIMM
+|Threadripper PRO on WRX90|sTR5|8 channels, DDR5 RDIMM
+#Trace the signal path
+@board
+A chipset connects several devices through a shared uplink. CPU-direct slots avoid that shared path. Read the board manual’s lane-sharing table with every planned drive and card populated.
+#A real expansion trap
+On the ASUS ProArt X870E-Creator WiFi with a Ryzen 9000 CPU, the two main slots can run at x8/x8. Enabling M.2_2 changes that to x8/x4. Moving the SSD may preserve bandwidth without changing processors.
+!Check the exact CPU support list and minimum BIOS version. Then check memory part numbers, board dimensions, slot spacing and whether the chassis supports the board’s mounting holes.`,
+`How much system RAM?
+RAM holds active CPU data. VRAM holds GPU-resident data. With 64 GB RAM and 16 GB VRAM, a GPU kernel still has only 16 GB of local memory before reservations. Offloading can move some work to the CPU at a transfer or compute cost.
+#Size for simultaneous demand
+Add the OS, database, vector index, active workers, staging buffers and peak CPU offload. A million 768-dimensional FP32 embeddings need 3.072 GB just for vectors. Index structures, metadata and replicas add more.
+#Channels, DIMMs and ranks
+A channel is a path to memory. A DIMM is a module. A rank is a group of chips accessed together. Four modules on two channels still provide two channels. Additional ranks and modules can change supported speeds.
+@bw
+#Choose the kit
+On the Ryzen 9 9900X, AMD specifies DDR5-5600 for two DIMMs and DDR5-3600 for four. For 128 GB consider 2 × 64 GB if validated. On an eight-channel platform, 8 × 16 GB can use all channels if supported.
+ECC helps correct certain memory errors. DDR5 on-die ECC alone does not protect the whole path. Confirm CPU, board, module type and error reporting. Registered and unbuffered DIMMs are different electrical designs.
+!Inspect peak resident memory during model loading and indexing. Leave capacity for bursts and avoid sustained swapping.`,
+`Storage for an AI lab
+NVMe is a storage protocol, PCIe carries the traffic and M.2 describes a physical form factor. Check the drive length, slot protocol and supported PCIe generation.
+#Installed models versus active models
+Store every model you want to keep. Size VRAM for the largest simultaneous workload. Sequential runs can reuse VRAM once the previous model is unloaded.
+|Example files|Raw space
+|8B model at 4 bits|4 GB
+|32B model at 4 bits|16 GB
+|8B base at 16 bits|16 GB
+|Three full 8B checkpoints at 16 bits|48 GB
+These separate files total 84 GB before metadata, datasets or optimizer state. Adapter checkpoints can be much smaller. A resumable full training checkpoint can be much larger.
+#Read the performance label
+Sequential bandwidth matters when loading large files. Random latency matters for small files. For frequent writes, check sustained performance after the write cache fills, endurance in TBW and thermal throttling.
+!Map the intended M.2 slots against the GPU slots. Keep a separate backup of datasets, configuration and trained adapters.`,
+`Will everything fit?
+Rack units describe height. One U is 44.45 mm of rack pitch. A 4U allocation spans 177.8 mm, with less usable internal clearance after rails, standoffs and panels.
+#Measure the complete path
+|Dimension|Include
+|GPU length|Front fans, drive cages and power cables
+|GPU width|Side connectors and cable routing clearance
+|GPU thickness|Adjacent cards and intake gap
+|Board footprint|Standoffs, edges and power connectors
+|Case depth|Rear plugs, rails and closed doors
+#Airflow changes the decision
+A workstation card can exhaust warm air back into the case. In a tight chassis its neighbour may draw that same air. Check fan direction and cooler height before committing to a second GPU.
+!Sketch a side view using manufacturer dimensions. A free PCIe connector does not guarantee room for another card.`,
+`Power supply sizing
+A PSU converts AC wall power into regulated DC. Its wattage rating describes output capacity. The machine draws what its workload requires, plus conversion losses.
+#Build a power budget
+Add simultaneous GPU board power limits, CPU package limits, drives, motherboard, fans and pumps. Check transient requirements, connector count and the vendors’ PSU guidance. CPU TDP alone is insufficient.
+#Wall power versus output
+At 90% efficiency a 540 W DC load draws 600 W from the wall and dissipates about 60 W inside the PSU. If you already measured 600 W at the outlet, use that directly in Racklab.
+!Check the exact card and PSU manuals for cables. Modular cable pinouts vary. Use only cables explicitly approved for your PSU model.`,
+`Cooling a sustained workload
+Electrical power consumed by the server ends up almost entirely as heat in the room. A 500 W server releases roughly 1,706 BTU/h. Fans move heat into the room. Room ventilation or cooling must remove it.
+#Airflow and pressure
+Filters, radiators and dense drive cages resist airflow. Fan pressure matters under resistance. A free-air airflow rating alone cannot predict chassis performance.
+#Test under load
+Log inlet temperature, CPU and GPU temperatures, clocks, wall watts and fan speeds until they stabilize. Compare throughput at the start and end. Falling clocks can indicate heat or power limits. Check both before changing hardware.
+!For a home rack, compare sustained tokens per joule and noise at your seat. A lower power limit may preserve most throughput with less heat.`,
+`Rack dimensions and rails
+The chassis holds components. The rack supports the chassis. Rails connect the two. A nominal 19-inch rack describes mounting width, leaving several independent fit checks.
+#Plan for the next server
+Add the U heights of chassis, switches, horizontal power distribution and other equipment. A vertical PDU may use rear clearance instead. Reserve space for future equipment and cable access.
+#Check the mechanical interface
+Verify two-post versus four-post support, hole type, rail adjustment range, weight limits and distance between front and rear posts. Cabinet exterior depth is different from usable mounting depth.
+!Check stability, anchoring and extension limits in the rack manual. Confirm service clearance with the door open and the chassis extended.`,
+`Power distribution and backup
+A PDU distributes AC power. A UPS adds battery-backed runtime. A metered PDU can show how whole-rack usage changes as jobs start and stop.
+#From the wall to the workload
+Circuit → optional UPS → compatible PDU → server PSUs. Confirm the supported topology with the manufacturers. Check voltage, plug and outlet types, current limits and the entire shared circuit.
+#Watts versus volt-amperes
+Watts measure real power. VA measures apparent power. At a power factor of 0.9, 900 W corresponds to 1,000 VA. Both UPS limits matter. Use the runtime chart at your actual load.
+!Include networking equipment and simultaneous server peaks. Have a qualified electrician verify circuit capacity for sustained loads before expansion.`,
+`From storage to registers
+Follow a model weight as it moves closer to a CPU execution unit. The diagram shows typical orders of magnitude for a CPU workload. Actual latency varies with clock speed, contention, access pattern and hardware.
+@memory
+#Latency versus bandwidth
+Latency is how long you wait for one access. Bandwidth is how many bytes arrive per second when many transfers are in flight. A dependent pointer chain exposes latency. A sequential scan can overlap reads and saturate bandwidth.
+#Why locality matters
+Temporal locality means reusing a value soon. Spatial locality means using nearby values fetched in the same cache line. Matrix multiplication uses both by processing small blocks, keeping partial sums in registers while reusing inputs in cache.
+#Does wider SIMD help?
+Arithmetic intensity is useful FLOPs per byte moved across a particular boundary. The roofline ceiling is the smaller of peak compute and bandwidth × arithmetic intensity. At 80 GB/s and 2 FLOPs per byte, that ceiling is 160 GFLOP/s even with much more compute available.
+!A GPU has its own hierarchy of VRAM, caches, shared memory and registers. A discrete GPU accesses host data over an interconnect such as PCIe. GPU VRAM is not another CPU cache.`,
+`PCIe lanes and bandwidth
+A PCIe lane carries serial data in both directions. A SIMD lane is an element in a vector operation. The two use the same word for different resources.
+#Trace the devices
+@board
+#How fast is the link?
+A slot can be physically x16 but wired for x4. Effective speed is constrained by the negotiated generation and width. A Gen 4 card on a Gen 5 slot still uses at most Gen 4.
+@pcie
+#When does it matter?
+A model that remains in VRAM may barely use PCIe during decoding. Frequent CPU offload, GPU synchronization or moving large batches can change the picture. Verify peer-to-peer support and link topology with the intended framework.
+#Compare with host memory
+@bw
+!Check negotiated speed and width under load with lspci -vv. Compare LnkCap and LnkSta. Inspect GPU paths with nvidia-smi topo -m where available.`]
+const book=el('book'),page=el('page'),chap=el('chapters')
+const button=(i,label=names[i])=>'<button type="button" class="learn" data-guide="'+i+'">'+label+' ↗</button>'
+const library='<div class=tabs>'+names.map((x,i)=>button(i)).join('')+'</div>'
+el('guides').insertAdjacentHTML('beforebegin','<h3>Technical deep dives</h3>'+library)
+el('cpu-selection').querySelector('h3').innerHTML='Choose your processor<br>'+button(1,'CPU deep dive')+' '+button(10)+' '+button(11)
+
+for(const [id,i] of [['ram',3],['disk',4],['size',5],['card',0],['count',11],['power',6],['idle',7]]){
+ const field=el(id).parentElement,wrap=document.createElement('div')
+ field.before(wrap);wrap.append(field);wrap.insertAdjacentHTML('beforeend',button(i,names[i]+' guide'))
+}
+chap.innerHTML=names.map((x,i)=>'<button data-guide="'+i+'">'+x+'</button>').join('')
+function graphic(k){
+ if(k==='memory')return '<h3>CPU memory hierarchy</h3><p>Capacity and typical access time decrease as you move down.</p>'+[['NVMe SSD','TB','10–100+ µs'],['System RAM','GB','60–120 ns'],['L3 cache','MB per shared group','10–30 ns'],['L2 cache','hundreds of KB to MB','3–8 ns'],['L1 data cache','tens of KB','~1 ns'],['Registers','bytes per register','direct operands'],['Execution units','arithmetic','']].map(([a,b,c],i)=>'<div class=tier style="width:'+(100-i*5)+'%;background:hsl('+(235-i*10)+' 45% 35%)"><span>'+a+'</span><span>'+b+(c?' · '+c:'')+'</span></div>').join('<div class=arrow>↓</div>')+'<p>Illustrative CPU read latencies. Register operands have no separate cache lookup. Instruction latency still applies. Hardware moves cache lines automatically and software loads files into memory.</p>'
+ if(k==='board')return '<div class=lesson style="text-align:center">System RAM ↔ <b>CPU</b> ↔ Direct GPU slots<br>↕ Shared uplink<br><b>Chipset</b><br>↙ &nbsp; ↓ &nbsp; ↘<br>USB · Additional SSDs · Network</div><p>Example routing. Some SSDs and network controllers connect directly to the CPU.</p>'
+ const opts=k==='lanes'?[['Register width (bits)',128,256,512],['Element width (bits)',32,64,16,8]]:k==='bw'?[['Memory channels',1,2,4,8,12],['DDR rate (MT/s)',3600,4800,5600,6400]]:[['PCIe generation',3,4,5],['Link width (lanes)',1,4,8,16]]
+ return '<div class="lesson lab" data-lab="'+k+'"><div class=fields>'+opts.map(([title,...values])=>'<label>'+title+'<select>'+values.map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'</div><div aria-live=polite></div></div>'
+}
+function calculate(box){
+ const [a,b]=Array.from(box.querySelectorAll('select'),c=>Number(c.value)),k=box.dataset.lab
+ box.lastElementChild.innerHTML=k==='lanes'?'<div class=lane style="grid-template-columns:repeat('+Math.min(a/b,16)+',1fr)">'+Array.from({length:a/b},(_,i)=>'<span>'+i+'</span>').join('')+'</div>'+a+' ÷ '+b+' = '+a/b+' elements per register. Actual arithmetic depends on instruction support.':k==='bw'?'<h3>'+Number((a*b*8/1000).toFixed(2))+' GB/s theoretical</h3>'+a+' channels × '+b+' MT/s × 8 data bytes per transfer. Assume populated 64-bit channels. This is a what-if calculator. Check supported rates and DIMM layout.':'<h3>'+(b*2**(a-3)*128/130).toFixed(2)+' GB/s per direction</h3>After 128b/130b encoding, before packet overhead. An ideal 16 GB transfer takes at least '+(16/(b*2**(a-3)*128/130)).toFixed(2)+' seconds.'
+}
+function readGuide(i){
+ const p=processor(),[heading,...body]=topics[i].split('\n')
+ const context=[selected[0]+' · '+n('count')+' × '+n('gpu')+' GB',p?p[0]+' · '+p[1]+' cores / '+p[2]+' threads':n('cpu')+' cores',p?p[4]+' '+(p[6]||''):'Socket depends on CPU',n('ram')+' GB installed in plan',n('disk')+' TB planned',n('size')+'U · '+(n('size')*44.45).toFixed(1)+' mm rack pitch',n('power')+' W estimated at the wall',Math.round(n('power')*3.412)+' BTU/h at load',n('size')+'U chassis',n('idle')+' W idle · '+n('power')+' W load',n('ram')+' GB host RAM · '+n('gpu')+' GB VRAM per GPU',n('count')+' GPU(s) · '+n('disk')+' TB NVMe'][i]
+ let out='<h2>'+heading+'</h2><div class=lesson>In your plan · '+context+'</div>'
+ for(let j=0;j<body.length;j++){
+ const line=body[j]
+ if(line.startsWith('|')){
+ out+='<div class=scroll><table>'
+ let tag='th'
+ do{out+='<tr>'+body[j].slice(1).split('|').map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';tag='td'}while(body[j+1]?.startsWith('|')&&++j)
+ out+='</table></div>'
+ }else out+=line[0]==='#'?'<h3>'+line.slice(1)+'</h3>':line[0]==='!'?'<div class=lesson>'+line.slice(1)+'</div>':line[0]==='@'?graphic(line.slice(1)):'<p>'+line+'</p>'
+ }
+ const refs=[
+ ['AMD Ryzen 9 9900X','https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html'],
+ ['Intel Core Ultra 7 265K','https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html'],
+ ['ASUS slot sharing','https://www.asus.com/ca-en/motherboards-components/motherboards/proart/proart-x870e-creator-wifi/techspec/'],
+ ['NVIDIA CUDA guide','https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/01-introduction/programming-model.html'],
+ ['Intel architecture manual','https://cdrdv2-public.intel.com/843827/253665-sdm-vol-1-dec-24.pdf'],
+ ['Arm instruction set','https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Armv8-A%20Instruction%20Set%20Architecture.pdf']]
+ const links=({0:[3],1:[0,1,4,5],2:[2],3:[0],4:[2],10:[3,4],11:[2]})[i]
+ if(links)out+='<h3>Further reading</h3>'+links.map(j=>'<a target="_blank" rel="noopener" href="'+refs[j][1]+'">'+refs[j][0]+' ↗</a>').join(' · ')
+ page.innerHTML=out+'<div class=next>'+button((i+1)%names.length,'Next · '+names[(i+1)%names.length])+'</div>'
+ for(const box of page.querySelectorAll('.lab')){
+ const [a,b]=box.querySelectorAll('select')
+ if(box.dataset.lab==='bw'){a.value=p?.[6]==='WRX90'?8:p?.[6]?4:2;b.value=5600}
+ else if(box.dataset.lab==='lanes')a.value=p?.[0].startsWith('Intel')?256:512
+ else{a.value=4;b.value=8}
+ calculate(box)
+ }
+ if(!book.open)book.showModal()
+ Array.from(chap.children).forEach((c,j)=>c.setAttribute('aria-current',i===j))
+ chap.children[i].scrollIntoView({block:'nearest',inline:'nearest'})
+ page.scrollTop=0;page.focus({preventScroll:true})
+}
+book.oninput=book.onchange=e=>{e.stopPropagation();const box=e.target.closest('.lab');if(box)calculate(box)}
+el('closeBook').onclick=()=>book.close()
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-guide]');if(btn)readGuide(+btn.dataset.guide)})
+}
+</script>
+</html>
+
 
 
 
