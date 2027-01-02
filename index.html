@@ -78,15 +78,27 @@ const processors=[
  ['Intel Core Ultra 7 265K',20,20,490,'LGA1851','8 performance + 12 efficiency cores. Useful for mixed workloads like API serving and indexing.'],
  ['Intel Core Ultra 9 285K',24,24,820,'LGA1851','8 performance + 16 efficiency cores. Consider this for many concurrent CPU tasks.']
 ]
+for(const [sku,cores,cost] of [['9960X',24,2100],['9970X',32,3600],['9980X',64,7000],['9945WX',12,2100],['9955WX',16,2500],['9965WX',24,4100],['9975WX',32,5900],['9985WX',64,11300],['9995WX',96,17000]]){
+ const pro=sku.endsWith('WX')
+ processors.push(['AMD Ryzen Threadripper '+(pro?'PRO ':'')+sku,cores,cores*2,cost,'sTR5',pro?'WRX90 · 8 memory channels. Choose this platform for memory bandwidth and extensive PCIe expansion. PRO can also run on supported TRX50 boards with fewer channels.':'TRX50 · 4 memory channels. Useful for multi-GPU builds and parallel data preparation.',pro?'WRX90':'TRX50'])
+}
 const cpuField=el('cpu').parentElement
-cpuField.insertAdjacentHTML('beforebegin','<div class=wide><h3>Choose your processor</h3><p>GPU memory determines model fit. CPU cores help prepare data and run services in parallel. Thread counts alone cannot predict speed across architectures. Prices are examples. Edit them in the parts list and update wall power separately.</p><label>CPU model<select id=processor><option value="">Custom · choose by core count</option></select></label><div id=cpuGuide class=lesson aria-live=polite></div></div>')
-for(const [name,cores,threads,price] of processors)el('processor').add(new Option(name+' · '+cores+' cores · $'+price+' CAD',name))
+cpuField.insertAdjacentHTML('beforebegin','<div class=wide id=cpu-selection style="scroll-margin-top:75px"><h3>Choose your processor</h3><p>GPU memory determines model fit. CPU cores help prepare data and run services in parallel. Thread counts alone cannot predict speed across architectures. Prices are examples. Edit them in the parts list and update wall power separately.</p><label>CPU model<select id=processor><option value="">Custom · choose by core count</option></select></label><div id=cpuGuide class=lesson aria-live=polite></div></div>')
+for(const family of ['AMD Ryzen','Intel Core Ultra','AMD Ryzen Threadripper','AMD Ryzen Threadripper PRO']){
+ const group=document.createElement('optgroup')
+ group.label=family
+ for(const [name,cores,threads,price] of processors){
+ const prefix=name.slice(0,name.lastIndexOf(' ')).replace(/ [579]$/,'')
+ if(prefix===family)group.append(new Option(name+' · '+cores+' cores · $'+price+' CAD',name))
+ }
+ el('processor').append(group)
+}
 const processor=()=>processors.find(p=>p[0]===el('processor').value)
 function processorGuide(){
  const p=processor()
  cpuField.hidden=!!p
  el('cpu').disabled=!!p
- const note=n('count')>2?' For three or more GPUs, investigate workstation platforms before buying.':n('count')===2?' Confirm two CPU-connected slots support x8/x8 with your SSDs installed.':' Planning a second GPU? Check x8/x8 support and spacing before buying.'
+ const note=p?.[6]?' Use DDR5 ECC RDIMMs and a cooler rated for 350 W sTR5. Verify GPU spacing, lane routing and chassis fit.'+(n('ram')<(p[6]==='WRX90'?128:64)?' Check DIMM sizes before filling every channel.':''):n('count')>2?' For three or more GPUs, investigate workstation platforms before buying.':n('count')===2?' Confirm two CPU-connected slots support x8/x8 with your SSDs installed.':' Planning a second GPU? Check x8/x8 support and spacing before buying.'
  el('cpuGuide').textContent=(p?p[1]+' cores · '+p[2]+' threads · '+p[4]+' · DDR5. '+p[5]+' Check BIOS, memory capacity and cooler fit.':'Keep your existing core-based estimate or pick an AMD or Intel model. ')+note
 }
 const controls=[...document.querySelectorAll('select,input')].filter(x=>!x.closest('#expand'))
@@ -237,8 +249,8 @@ function choose(){
 }
 function shopping(){
  const specs=Array.from({length:n('count')},(_,i)=>[condition()+' '+selected[0]+' · '+n('gpu')+' GB #'+(i+1),selected[1]])
- const p=processor(),socket=p?.[4]||''
- specs.push(p?['CPU · '+p[0],p[3]]:['CPU · '+n('cpu')+' cores',n('cpu')*35],['Motherboard · '+(socket||n('cpu')+' cores')+' / '+n('count')+' GPU slots',300+100*(n('count')-1)],['Memory · '+n('ram')+' GB',n('ram')*3],['NVMe · '+n('disk')+' TB',n('disk')*95],['Rack chassis · '+n('size')+'U',100+n('size')*50],['Power supply · '+n('count')+' GPU build',150+100*n('count')],['CPU cooler & fans'+(socket?' · '+socket:''),120],['Rack & rails',350],['Power distribution & cables',100])
+ const p=processor(),socket=p?.[4]||'',platform=p?.[6],board=platform||socket,mem=platform?' DDR5 ECC RDIMM':''
+ specs.push(p?['CPU · '+p[0],p[3]]:['CPU · '+n('cpu')+' cores',n('cpu')*35],['Motherboard · '+(board||n('cpu')+' cores')+' / '+n('count')+' GPU slots',platform?(platform==='WRX90'?1800:1100):300+100*(n('count')-1)],['Memory · '+n('ram')+' GB'+mem,n('ram')*(platform?6:3)],['NVMe · '+n('disk')+' TB',n('disk')*95],['Rack chassis · '+n('size')+'U',100+n('size')*50],['Power supply · '+n('count')+' GPU build',150+100*n('count')],['CPU cooler & fans'+(socket?' · '+socket:''),platform?260:120],['Rack & rails',350],['Power distribution & cables',100])
  const identity=JSON.stringify(specs)
  if(last!==identity){
  last=identity
@@ -259,9 +271,9 @@ function shopping(){
  }
  row.oninput=()=>{Object.assign(item,{product:title.value,done:check.checked,price:price.validity.valid?+price.value:null,url:url.value,notes:notes.value});paint();compare();sum();persist()}
  const searches=[
- p?p[0]:n('cpu')+' core desktop CPU', socket+' motherboard '+n('count')+' GPU PCIe x16',
- n('ram')+'GB RAM kit', n('disk')+'TB NVMe SSD', n('size')+'U GPU server chassis',
- 'power supply '+n('count')+' GPU '+selected[0], socket+' server CPU cooler '+n('size')+'U',
+ p?p[0]:n('cpu')+' core desktop CPU', board+' motherboard '+n('count')+' GPU PCIe x16',
+ n('ram')+'GB'+mem+' RAM kit', n('disk')+'TB NVMe SSD', n('size')+'U GPU server chassis',
+ 'power supply '+n('count')+' GPU '+selected[0], socket+(platform?' 350W':'')+' server CPU cooler '+n('size')+'U',
  '19 inch server rack rails '+n('size')+'U','rack mount PDU Canada']
  const query=i<n('count')?condition()+' '+selected[0]+(selected[0].includes('16GB')?'':' '+n('gpu')+'GB'):searches[i-n('count')]
  const q=encodeURIComponent(query)
@@ -382,6 +394,7 @@ try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 if(!db.expansion)el('future').value=2; if(db.expansion)for(const c of inputs)c.value=db.expansion[c.id]??c.value
 if(db.settings){for(const c of controls)if(c.id in db.settings)c.value=db.settings[c.id];update()}else el('reset').click()
 </script></html>
+
 
 
 
